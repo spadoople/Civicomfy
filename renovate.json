@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "forkProcessing": "enabled",
+  "baseBranchPatterns": ["main"],
+  "enabledManagers": ["github-actions"],
+  "includePaths": [".github/workflows/publish.yml"],
+  "dependencyDashboardApproval": true,
+  "branchConcurrentLimit": 1,
+  "prConcurrentLimit": 1,
+  "automerge": false,
+  "lockFileMaintenance": { "enabled": false },
+  "vulnerabilityAlerts": { "enabled": false },
+  "osvVulnerabilityAlerts": false,
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["!actions/checkout", "!actions/setup-python"],
+      "enabled": false
+    }
+  ]
+}
